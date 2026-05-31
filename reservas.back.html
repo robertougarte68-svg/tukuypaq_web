@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reserva</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="reservas.js" defer></script>
+  </head>
+
+  <body>
+    <header class="header">
+      <img src="imgs/logotuku.jpg" class="logo" />
+    </header>
+
+    <div class="cinta"></div>
+
+    <main class="main">
+      <h1 class="title">Reserva</h1>
+
+      <!-- FORM 1 DISPONIBILIDAD-->
+      <div class="form-card">
+        <form
+          action="http://localhost:3000/api/hotel/reservas/free"
+          method="post"
+          id="formfetch"
+        >
+          <h2>Datos de la estancia</h2>
+          <div class="input-group">
+            <label>Tipo de habitación</label>
+            <!-- INPUT 0: ID_HOTEL-->
+            <input type="hidden" name="id_hotel" value="14" />
+            <!-- INPUT 1: TIPO HABITACION-->
+            <select name="tipo_habitacion" id="roomtypes">
+              <option value="">Seleccionar...</option>
+              <option value="ESTANDAR">Standard</option>
+              <option value="SUPERIOR">Superior</option>
+              <option value="DELUX">Delux</option>
+              <option value="SUITE">Suite</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label>Numero de personas</label>
+            <!-- INPUT 2: NUMERO PERSONAS-->
+            <input type="number" name="numero_personas" min="1" value="1" />
+          </div>
+
+          <div class="input-group">
+            <label>Fecha y hora de ingreso</label>
+            <!-- INPUT 3: FECHA INGRESO-->
+            <input type="datetime-local" name="fecha_ingreso" required />
+          </div>
+
+          <div class="input-group">
+            <label>Fecha y hora de salida</label>
+            <!-- INPUT 4: FECHA SALIDA-->
+            <input type="datetime-local" name="fecha_salida" required />
+          </div>
+
+          <button class="btn_reservar" type="submit" id="calculate">
+            Ver Disponibilidad
+          </button>
+        </form>
+      </div>
+
+      <div class="form-card" id="available"></div>
+
+      <!-- FORM 2 -->
+      <div class="form-card">
+        <form
+          action="http://localhost:3000/api/hotel/reservas"
+          method="post"
+          id="formReserva"
+        >
+          <div class="form-card" style="margin-bottom: 20px">
+            <!-- PERSONAS -->
+            <div id="personas">
+              <h2>Titular de la reserva</h2>
+
+              <div class="persona">
+                <h3>Persona 1</h3>
+
+                <div class="input-group">
+                  <label>Nombre completo</label>
+                  <input type="text" name="nombre[]" />
+                </div>
+
+                <div class="input-group">
+                  <label>CI</label>
+                  <input type="number" name="ci[]" />
+                </div>
+
+                <div class="input-group">
+                  <label>Fecha de nacimiento</label>
+                  <input type="date" name="birth[]" />
+                </div>
+
+                <div class="input-group">
+                  <label>Dirección</label>
+                  <input type="text" name="addr[]" />
+                </div>
+
+                <div class="input-group">
+                  <label>Contacto</label>
+                  <input type="number" name="contacto[]" />
+                </div>
+              </div>
+              <!-- persona -->
+            </div>
+            <!-- personas -->
+
+            <!-- CONTROLES -->
+            <div class="controls">
+              <button type="button" id="add">+</button>
+              <button type="button" id="remove">−</button>
+            </div>
+          </div>
+
+          <!-- TOTAL + QR + COMPROBANTE -->
+          <div class="form-card" style="margin-top: 20px">
+            <div class="input-group">
+              <label>Total a pagar (Bs)</label>
+              <input type="text" id="total" readonly />
+            </div>
+
+            <div
+              class="input-group"
+              style="display: flex; align-items: center; gap: 10px"
+            >
+              <label>Pago QR</label>
+              <button type="button" id="showQR">📱 Ver QR</button>
+            </div>
+
+            <div
+              id="qrModal"
+              style="
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: #0008;
+                justify-content: center;
+                align-items: center;
+              "
+            >
+              <div
+                style="background: white; padding: 20px; border-radius: 10px"
+              >
+                <img src="imgs/qrmodelo.png" style="width: 250px" />
+                <br /><br />
+                <button type="button" id="closeQR">Cerrar</button>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label>Subir comprobante</label>
+              <input
+                type="file"
+                name="comprobante"
+                accept="image/*,application/pdf"
+              />
+            </div>
+          </div>
+
+          <button class="btn_reservar">Enviar</button>
+        </form>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>GRACIAS POR SU PREFERENCIA</p>
+    </footer>
+  </body>
+</html>

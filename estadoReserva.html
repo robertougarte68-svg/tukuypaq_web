@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Estado de Reserva</title>
+    <link rel="stylesheet" href="estadoReserva.css" />
+    <script src="estadoReserva.js" defer></script>
+  </head>
+  <div class="cinta"></div>
+  <body>
+    <header class="header">
+      <img src="imgs/logotuku.jpg" class="logo" />
+    </header>
+
+    <main class="main">
+      <h1 class="title">Consultar Reserva</h1>
+
+      <div class="card">
+        <input
+          type="text"
+          id="codigo"
+          placeholder="Ingrese su código de reserva"
+        />
+        <button id="btn_buscar">Consultar</button>
+        <div id="resultado" class="resultado hidden"></div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>GRACIAS POR SU PREFERENCIA</p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,122 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: #0f172a;
+  color: white;
+}
+
+/* HEADER */
+.header {
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: center;
+  padding: 15px;
+}
+
+.logo {
+  height: 60px;
+}
+
+/* CINTA */
+.cinta {
+  position: fixed;
+  right: 0;
+  top: 0;
+  width: 50px;
+  height: 100vh;
+  background-image: url("imgs/cinta.jpg");
+  background-repeat: repeat;
+  opacity: 0.6;
+  z-index: 1;
+}
+/* MAIN */
+.main {
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.title {
+  font-size: 2rem;
+  margin-bottom: 30px;
+  font-family: "Playfair Display", serif;
+}
+
+/* CARD */
+.card {
+  background: #1e293b;
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+  /* display: inline-flex;  */
+  min-width: 500px; /* ancho mínimo */
+  width: fit-content; /* se ajusta al contenido */
+}
+
+/* INPUT */
+.card input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  margin-bottom: 15px;
+  outline: none;
+}
+
+/* BUTTON */
+.card button {
+  width: fit-content;
+  padding: 12px;
+  background: #38bdf8;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.card button:hover {
+  opacity: 0.9;
+}
+
+/* RESULTADO */
+.resultado {
+  margin-top: 20px;
+  text-align: left;
+  opacity: 0.9;
+}
+
+.resultado h2 {
+  color: #38bdf8;
+  margin-bottom: 10px;
+}
+
+.resultado h3 {
+  color: #38bdf8;
+  /* margin-bottom: 3px; */
+}
+
+.hidden {
+  display: none;
+}
+
+.texto {
+  margin-left: 20px; /* sangría constante */
+  white-space: pre-wrap;
+  line-height: 0.8;
+}
+
+/* FOOTER */
+.footer {
+  text-align: center;
+  padding: 20px;
+  background: black;
+}

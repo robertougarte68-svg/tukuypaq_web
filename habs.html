@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Habitaciones</title>
+    <link rel="stylesheet" href="habs.css" />
+    <script src="habs.js" defer></script>
+  </head>
+
+  <body>
+    <header class="header">
+      <img src="imgs/logotuku.jpg" class="logo" />
+    </header>
+    <div class="cinta"></div>
+    <div class="acciones">
+      <button id="btn_estado">Ver estado de su reserva</button>
+    </div>
+
+    <main class="main">
+      <h1 class="title">Nuestras Habitaciones</h1>
+
+      <section class="list">
+        <!-- ITEM -->
+        <div class="list-item">
+          <img src="imgs/rooms/standar.jpg" />
+          <div class="list-content">
+            <h2>Habitación standar</h2>
+            <p>
+              Espacio confortable y funcional, ideal para una estadía práctica.
+              Cuenta con cama matrimonial o dos camas individuales, baño
+              privado, escritorio, TV y servicios básicos que garantizan
+              comodidad y descanso.
+            </p>
+            <p>Capacidades: 1, 2, 3, y 4 personas/habitacion</p>
+            <p>Costo: $50/persona</p>
+
+            <button class="btn_reservar" data-tipo="Estandar">Reservar</button>
+          </div>
+        </div>
+
+        <div class="list-item">
+          <img src="imgs/rooms/superior.jpg" />
+          <div class="list-content">
+            <h2>Habitación Superior</h2>
+            <p>
+              Ofrece mayor amplitud y un entorno más refinado. Dispone de
+              mobiliario mejorado, iluminación cuidada y, en muchos casos,
+              vistas privilegiadas. Incluye amenidades adicionales para una
+              experiencia más placentera.
+            </p>
+            <p>Capacidades: 1, 2, 3, y 4 personas/habitacion</p>
+            <p>Costo: $80/persona</p>
+            <button class="btn_reservar" data-tipo="Superior">Reservar</button>
+          </div>
+        </div>
+
+        <div class="list-item">
+          <img src="imgs/rooms/delux.jpg" />
+          <div class="list-content">
+            <h2>Habitación Delux</h2>
+            <p>
+              Diseñada para brindar mayor confort y elegancia. Presenta espacios
+              amplios, decoración sofisticada y equipamiento premium. Puede
+              incluir área de estar, mejores vistas y servicios exclusivos que
+              elevan la experiencia del huésped..
+            </p>
+            <p>Capacidades: 1 y 2 personas/habitacion</p>
+            <p>Costo: $100/persona</p>
+            <button class="btn_reservar" data-tipo="Delux">Reservar</button>
+          </div>
+        </div>
+
+        <div class="list-item">
+          <img src="imgs/rooms/suite.jpg" />
+          <div class="list-content">
+            <h2>Habitación Suite</h2>
+            <p>
+              La máxima expresión de lujo y privacidad. Cuenta con ambientes
+              separados, como dormitorio y sala de estar, además de detalles de
+              alta gama. Ofrece amplios espacios, atención personalizada y
+              comodidades superiores para una experiencia distinguida.
+            </p>
+            <p>Capacidades: 1 y 2 personas/habitacion</p>
+            <p>Costo: $150/persona</p>
+            <button class="btn_reservar" data-tipo="Suite">Reservar</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>GRACIAS POR SU PREFERENCIA</p>
+    </footer>
+  </body>
+</html>

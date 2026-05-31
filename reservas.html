@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reservas</title>
+    <link rel="stylesheet" href="reservas.css" />
+    <script src="reservas.js" defer></script>
+  </head>
+
+  <body>
+    <header class="header">
+      <img src="imgs/logotuku.jpg" class="logo" />
+    </header>
+
+    <div class="cinta"></div>
+
+    <main class="main">
+      <h1 class="title">Reserva</h1>
+
+      <div class="layout">
+        <!-- IZQUIERDA -->
+        <section class="col">
+          <!-- ESTANCIA -->
+          <div class="card">
+            <h2>Datos de la estancia</h2>
+
+            <form
+              action="http://localhost:3000/api/hotel/reservas/free"
+              method="post"
+              id="formfetch"
+            >
+              <input type="hidden" name="id_hotel" value="14" />
+
+              <div class="input-group">
+                <label>Tipo de habitación</label>
+                <select name="tipo_habitacion" id="roomtypes">
+                  <option value="ESTANDAR">Estandar</option>
+                  <option value="SUPERIOR">Superior</option>
+                  <option value="DELUX">Delux</option>
+                  <option value="SUITE">Suite</option>
+                </select>
+              </div>
+
+              <div class="input-group">
+                <label>Personas</label>
+                <input type="number" name="numero_personas" min="1" value="1" />
+              </div>
+
+              <div class="input-group">
+                <label>Ingreso</label>
+                <input type="datetime-local" name="fecha_ingreso" />
+              </div>
+
+              <div class="input-group">
+                <label>Salida</label>
+                <input type="datetime-local" name="fecha_salida" />
+              </div>
+
+              <button class="btn_reservar">Ver disponibilidad</button>
+            </form>
+          </div>
+
+          <!-- DISPONIBILIDAD -->
+          <div class="card" id="available"></div>
+        </section>
+
+        <!-- Registro titular -->
+        <section class="col">
+          <!-- TITULAR -->
+          <div class="card">
+            <h2>Titular de la reserva</h2>
+
+            <div id="personas">
+              <div class="persona">
+                <h3>Titular</h3>
+
+                <input placeholder="Nombre completo" name="nombre[]" />
+                <input placeholder="CI" name="ci[]" />
+                <input type="date" name="birth[]" />
+                <input placeholder="Dirección" name="addr[]" />
+                <input placeholder="Contacto" name="contacto[]" />
+              </div>
+            </div>
+
+            <div id="roomsSelected"></div>
+            <!-- habitaciones seleccionadas -->
+          </div>
+
+          <!-- PAGO -->
+          <div class="card">
+            <h2>Pago</h2>
+
+            <input id="total" readonly placeholder="Total Bs" />
+            <input id="anticipo" placeholder="Anticipo Bs" />
+
+            <button onclick="abrirQR()">Ver QR</button>
+
+            <input type="file" name="comprobante" />
+          </div>
+
+          <!-- MODAL QR OCULTO -->
+          <div id="modalQR" class="modal">
+            <div class="modal-content">
+              <span class="close" onclick="cerrarQR()">&times;</span>
+              <h3>Escanea para pagar</h3>
+              <img id="qrImg" src="imgs/qrmodelo.png" />
+            </div>
+          </div>
+
+          <button class="btn-primary" form="formReserva" onclick="reservar()">
+            Confirmar reserva
+          </button>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>GRACIAS POR SU PREFERENCIA</p>
+    </footer>
+  </body>
+</html>

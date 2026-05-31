@@ -1,0 +1,254 @@
+:root {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --primary: #38bdf8;
+  --text: #ffffff;
+  --muted: rgba(255, 255, 255, 0.7);
+  --shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+/* CINTA */
+.cinta {
+  position: fixed;
+  right: 0;
+  top: 0;
+  width: 50px;
+  height: 100vh;
+  background: url("imgs/cinta.jpg") repeat;
+  opacity: 0.4;
+  z-index: -1;
+}
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* TEXTOS */
+h2 {
+  font-family: "Libre Baskerville", serif;
+  color: var(--primary);
+}
+
+p,
+label {
+  color: var(--muted);
+}
+
+/* HEADER */
+.header {
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  height: 60px;
+}
+
+/* MAIN */
+.main {
+  padding: 20px 40px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.title {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 40px;
+  font-family: "Playfair Display", serif;
+}
+
+/* GRID LAYOUT (si usas el diseño nuevo) */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* CARD BASE */
+.card,
+.form-card {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+/* HOVER SUAVE */
+.card:hover {
+  transform: translateY(-5px);
+  transition: 0.3s;
+}
+
+/* INPUTS */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 15px;
+}
+
+.input-group label {
+  margin-bottom: 5px;
+}
+
+.input-group input,
+.input-group select {
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  background: #d3d3d3;
+  color: rgb(0, 0, 0);
+  /* color-scheme: light; */
+}
+
+/* input[type="date"],
+input[type="datetime-local"] {
+  background-color: white;
+  color: black;
+  color-scheme: light;
+}
+ */
+
+/* BOTONES */
+button {
+  transition: 0.2s;
+}
+
+.btn_reservar,
+.btn-primary {
+  background: var(--primary);
+  color: black;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn_reservar:hover,
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+.btn_reservar:active,
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+/* PERSONAS */
+.persona {
+  background: #0b1220;
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+/* CONTROLES */
+.controls {
+  display: flex;
+  gap: 10px;
+}
+
+.controls button {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: none;
+  background: var(--primary);
+  cursor: pointer;
+}
+
+/* LISTA */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.list-item {
+  display: flex;
+  background: var(--card);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.list-item img {
+  width: 250px;
+  height: 180px;
+  object-fit: cover;
+}
+
+.list-content {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* FOOTER */
+.footer {
+  text-align: center;
+  padding: 20px;
+  background: black;
+  margin-top: 40px;
+}
+
+/* RESPONSIVE LISTA */
+@media (max-width: 700px) {
+  .list-item {
+    flex-direction: column;
+  }
+
+  .list-item img {
+    width: 100%;
+    height: 200px;
+  }
+}
+
+/* CSS PARA EL MODAL QR */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.modal-content {
+  background: white;
+  padding: 20px;
+  margin: 10% auto;
+  width: 300px;
+  text-align: center;
+  color: black;
+}
+
+.close {
+  cursor: pointer;
+  float: right;
+  font-size: 20px;
+}
